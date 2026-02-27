@@ -1,0 +1,127 @@
+import java.util.Scanner;
+
+public class Cuentabancaria {
+
+    // guardar nombre
+    private String Usuario;
+
+
+    // setter
+    public void setNombre(String Usuario) {
+        this.Usuario = Usuario;
+    }
+
+    // getter
+    public String getNombre() {
+        return Usuario;
+    }
+
+    // guardar saldo
+    private Double Saldo;
+
+    // setter
+    public void setSaldo(Double Saldo) {
+        this.Saldo = Saldo;
+    }
+
+    // getter
+    public Double getSaldo() {
+        return Saldo;
+    }
+
+    // depositar dinero
+
+    public void Deposito(Double respuestaDepositar) {
+
+        Saldo += respuestaDepositar;
+
+    }
+
+    // retirar dinero
+
+     public void Retiro(Double respuestaRetirar) {
+
+        Saldo -= respuestaRetirar;
+    }
+
+    // mostrar informacion de la transaccion
+
+    public void Consulta(Double saldoAnterior, Double saldoNuevo) {
+    
+        System.out.println("Nombre quien realiza transaccion:" + Usuario);
+        System.out.println("Saldo antiguo:" + saldoAnterior);
+        System.out.println("Saldo nuevo:" + saldoNuevo);
+
+
+
+    }
+
+
+
+
+
+
+    // metodo main//
+    public static void main(String[] args) {
+
+
+        Cuentabancaria Cuenta = new Cuentabancaria(); // 🔥 SOLO UNO
+
+        // ingresar nombre
+        System.out.println("Bienvenido, Ingrese su nombre:");
+       
+        Scanner lector = new Scanner(System.in);
+        String Usuario = lector.nextLine();
+        Cuenta.setNombre(Usuario);
+
+
+        // ingresar saldo
+        System.out.println("Bienvenido, Ingrese su Saldo:");
+        Double Saldo = lector.nextDouble();
+        Cuenta.setSaldo(Saldo);
+        lector.nextLine();
+
+
+
+        // Deposito o Retiro
+        System.out.println("Desea depositar (1), retirar su dinero (2) o desea cancelar (3): ");
+        String respuesta = lector.nextLine();
+
+        if (respuesta.equals("1")) {
+
+            System.out.println("Cuanto dinero desea depositar?");
+            Double respuestaDepositar = lector.nextDouble();
+            
+            Double saldoAnterior = Cuenta.getSaldo();
+            Cuenta.Deposito(respuestaDepositar);
+
+            Double saldoNuevo = Cuenta.getSaldo();
+            System.out.println("Nuevo saldo: " + Cuenta.getSaldo());
+
+           Cuenta.Consulta(saldoAnterior, saldoNuevo);
+
+        }
+        if (respuesta.equals("2")) {
+
+            System.out.println("Cuanto dinero desea retirar?");
+            Double respuestaRetirar = lector.nextDouble();
+            
+            Double saldoAnterior = Cuenta.getSaldo();
+            Cuenta.Retiro(respuestaRetirar);
+
+            System.out.println("Nuevo saldo: " + Cuenta.getSaldo());
+            
+            Double saldoNuevo = Cuenta.getSaldo();
+            Cuenta.Consulta(saldoAnterior, saldoNuevo);
+            
+        }
+        if (respuesta.equals("3")) {
+            System.out.println("Su transaccion a sido cancelada");
+
+            
+
+            
+        }
+
+    }
+}
